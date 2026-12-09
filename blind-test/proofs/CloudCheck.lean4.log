@@ -1,0 +1,81 @@
+"4.37.0-rc2"
+'ShiftedTriangular.example1_evals' depends on axioms: [propext]
+'ShiftedTriangular.example1_odd_threeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.two_mul_triangular' depends on axioms: [propext]
+'ShiftedTriangular.shiftedTriangular_eq_two_mul_triangular_add' depends on axioms: [propext]
+'ShiftedTriangular.shiftedTriangular_zero_even' depends on axioms: [propext]
+'ShiftedTriangular.shiftedTriangular_odd_of_odd' depends on axioms: [propext]
+'ShiftedTriangular.sq_add_self_mod_three_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_threeFree_of_mod_three_eq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_succ_eq_add' depends on axioms: [propext]
+'ShiftedTriangular.shiftedTriangular_succ_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.dvd_succ_of_dvd_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.theorem2_original_disproved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.dvd_mul_left_of_dvd'' depends on axioms: [propext]
+'ShiftedTriangular.gcd_add_left_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.gcd_mul_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gcd_consecutive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gcd_consecutive_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_coprime_consecutive_iff_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_forall_coprime_consecutive_iff_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_zero_eq_triangular_zero_add' depends on axioms: [propext]
+'ShiftedTriangular.theorem3_original_disproved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.triangular_pos_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gt_triangular_add_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gt_triangular_add_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_ge_triangular_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_zero' depends on axioms: [propext]
+'ShiftedTriangular.shiftedTriangular_one' depends on axioms: [propext]
+'ShiftedTriangular.shiftedTriangular_odd_zero_one' depends on axioms: [propext]
+'ShiftedTriangular.shiftedTriangular_coprime_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_no_fixed_prime_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_coeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_coeff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_coeff_of_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_disc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_disc_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedQuadPoly_irreducible_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_infinitely_many_primes_of_bunyakovsky' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_infinitely_many_prime_values_of_bunyakovsky' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_even_of_even' depends on axioms: [propext]
+'ShiftedTriangular.two_dvd_gcd_consecutive_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_not_coprime_consecutive_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gcd_consecutive_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gcd_consecutive_of_even_n' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gcd_consecutive_of_odd_n' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gcd_consecutive_even_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gcd_consecutive_two_mul_eq_two_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_gcd_consecutive_even_peak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShiftedTriangular.shiftedTriangular_no_universal_gcd_two_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

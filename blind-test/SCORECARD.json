@@ -1,0 +1,679 @@
+{
+  "schema_version": "1.0.0",
+  "project": "mathfinder-lean4",
+  "author": "Harold Clampitt",
+  "doctrine_origin": "https://www.vibedoctrine.ai/",
+  "website": "https://www.haroldclampitt.com",
+  "paper": {
+    "title": "On Shifted Triangular Forms, Modular Barriers, and Consecutive Coprimality",
+    "version": "1.0 (Preprint)",
+    "date": "2026-12-08",
+    "path": "blind-test/paper.md",
+    "sha256": "63738a2b79b8e2eb26d6bbad223bf8d04c83eab09af24b5ae7c34ee065ee664f"
+  },
+  "verification": {
+    "runner": "https://live.lean-lang.org",
+    "runner_preset": "Latest Mathlib with Lean v4.37.0-rc2",
+    "lean_version_string": "4.37.0-rc2",
+    "gate_0_preflight": "GO",
+    "cloud_compute_cost_usd": 0.0,
+    "local_lean_installed": false,
+    "verified_utc": "2026-12-08T07:31:03Z",
+    "proof_file": {
+      "path": "blind-test/proofs/CloudCheck.lean",
+      "lines": 753,
+      "sha256": "208ad6ea3b7af567d6e5b0f9b4f914f687d070f6a07b435ef23ddcf244c319fc",
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "passes": [
+      {
+        "pass": 1,
+        "lines": 748,
+        "theorems": 53,
+        "clean_theorems": 40,
+        "errors": 9,
+        "warnings": 3,
+        "sorry_ax_count": 13
+      },
+      {
+        "pass": 2,
+        "lines": 753,
+        "theorems": 54,
+        "clean_theorems": 54,
+        "errors": 0,
+        "warnings": 5,
+        "sorry_ax_count": 0
+      },
+      {
+        "pass": 3,
+        "lines": 753,
+        "theorems": 54,
+        "clean_theorems": 54,
+        "errors": 0,
+        "warnings": 0,
+        "sorry_ax_count": 0
+      }
+    ],
+    "final_verdict": "PASS_WITH_EVIDENCE",
+    "semantic_redteam_status": "PASSED_INDEPENDENT_AUDIT_CLAUDE_2026-12-09 (Claude independently compiled unmodified CloudCheck.lean against Lean v4.37.0-rc2 + Mathlib v4.37.0-rc2 from source: 0 errors, 0 warnings, 0 sorryAx, 54/54 exact axiom match; all 13 mathematical/semantic translation checks clean; all H1-H3, M2-M10, and L1-L11 remediated in v1.0.0)",
+    "axiom_ledger_provenance": "Triple-verified 54/54 1-to-1 match: (1) live.lean-lang.org Pass 3, (2) GitHub Actions CI (.github/workflows/verify-lean4.yml, raw log committed at blind-test/proofs/CloudCheck.lean4.log), and (3) Claude independent from-source Mathlib v4.37.0-rc2 compile (18,353 jobs).",
+    "human_approvals": [
+      {
+        "item": "ShiftedTriangular.BunyakovskyConjecture (explicit Prop hypothesis; zero custom axioms)",
+        "approved_by": "Harold Clampitt",
+        "approved_date": "2026-12-08"
+      }
+    ]
+  },
+  "coverage_summary": {
+    "original_paper_sections_1_to_3": {
+      "total_items": 18,
+      "proved": 11,
+      "formalized": 3,
+      "stated": 1,
+      "conditional": 1,
+      "disproved": 2,
+      "open": 0,
+      "disproved_claims": [
+        {
+          "claim": "Theorem 2 (Original): Consecutive Coprimality",
+          "counterexample": "c = 3, n = 2 -> Q_3(2) = 9, Q_3(3) = 15, gcd(9, 15) = 3 != 1",
+          "theorem": "ShiftedTriangular.theorem2_original_disproved"
+        },
+        {
+          "claim": "Theorem 3 (Original): Strict Growth Above Triangular Shift",
+          "counterexample": "n = 0 -> Q_c(0) = c = T(0) + c for all c in N",
+          "theorem": "ShiftedTriangular.theorem3_original_disproved"
+        }
+      ]
+    },
+    "separate_repairs": {
+      "total_items": 2,
+      "fixed": 2,
+      "open": 0
+    },
+    "section_4_explorations": {
+      "total_items": 2,
+      "proved": 1,
+      "open": 1,
+      "next_frontier_ticket": "blind-test/tickets/explore-open-question-2-wider-steps.md"
+    },
+    "out_of_scope_megatheorems": [
+      "BunyakovskyConjecture (kept strictly as explicit Prop parameter; zero custom axioms)"
+    ]
+  },
+  "verified_theorem_count": 54,
+  "verified_theorems": [
+    {
+      "name": "ShiftedTriangular.example1_evals",
+      "print_axioms_line": 698,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.example1_odd_threeFree",
+      "print_axioms_line": 699,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.two_mul_triangular",
+      "print_axioms_line": 700,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_eq_two_mul_triangular_add",
+      "print_axioms_line": 701,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_zero_even",
+      "print_axioms_line": 702,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_odd_of_odd",
+      "print_axioms_line": 703,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.sq_add_self_mod_three_ne_one",
+      "print_axioms_line": 704,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_threeFree_of_mod_three_eq_two",
+      "print_axioms_line": 705,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_succ_eq_add",
+      "print_axioms_line": 706,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_succ_sub",
+      "print_axioms_line": 707,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.dvd_succ_of_dvd_consecutive",
+      "print_axioms_line": 708,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.theorem2_original_disproved",
+      "print_axioms_line": 709,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.dvd_mul_left_of_dvd'",
+      "print_axioms_line": 710,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.gcd_add_left_eq",
+      "print_axioms_line": 711,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.gcd_mul_add_eq",
+      "print_axioms_line": 712,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gcd_consecutive_eq",
+      "print_axioms_line": 713,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gcd_consecutive_odd",
+      "print_axioms_line": 714,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_coprime_consecutive_iff_of_odd",
+      "print_axioms_line": 715,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_forall_coprime_consecutive_iff_of_odd",
+      "print_axioms_line": 716,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_zero_eq_triangular_zero_add",
+      "print_axioms_line": 717,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.theorem3_original_disproved",
+      "print_axioms_line": 718,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.triangular_pos_of_pos",
+      "print_axioms_line": 719,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gt_triangular_add_of_pos",
+      "print_axioms_line": 720,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gt_triangular_add_iff",
+      "print_axioms_line": 721,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_ge_triangular_add",
+      "print_axioms_line": 722,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_zero",
+      "print_axioms_line": 723,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_one",
+      "print_axioms_line": 724,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_odd_zero_one",
+      "print_axioms_line": 725,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_coprime_zero_one",
+      "print_axioms_line": 726,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_no_fixed_prime_divisor",
+      "print_axioms_line": 727,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_eval_nat",
+      "print_axioms_line": 728,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_coeff_zero",
+      "print_axioms_line": 729,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_coeff_one",
+      "print_axioms_line": 730,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_coeff_two",
+      "print_axioms_line": 731,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_coeff_of_gt_two",
+      "print_axioms_line": 732,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_natDegree",
+      "print_axioms_line": 733,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_leadingCoeff",
+      "print_axioms_line": 734,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_monic",
+      "print_axioms_line": 735,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_disc_eq",
+      "print_axioms_line": 736,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_disc_neg",
+      "print_axioms_line": 737,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedQuadPoly_irreducible_int",
+      "print_axioms_line": 738,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_strictMono",
+      "print_axioms_line": 739,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_infinitely_many_primes_of_bunyakovsky",
+      "print_axioms_line": 740,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_infinitely_many_prime_values_of_bunyakovsky",
+      "print_axioms_line": 741,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_even_of_even",
+      "print_axioms_line": 742,
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.two_dvd_gcd_consecutive_of_even",
+      "print_axioms_line": 743,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_not_coprime_consecutive_of_even",
+      "print_axioms_line": 744,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gcd_consecutive_two_mul",
+      "print_axioms_line": 745,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gcd_consecutive_of_even_n",
+      "print_axioms_line": 746,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gcd_consecutive_of_odd_n",
+      "print_axioms_line": 747,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gcd_consecutive_even_even",
+      "print_axioms_line": 748,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gcd_consecutive_two_mul_eq_two_iff",
+      "print_axioms_line": 749,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_gcd_consecutive_even_peak",
+      "print_axioms_line": 750,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    },
+    {
+      "name": "ShiftedTriangular.shiftedTriangular_no_universal_gcd_two_of_even",
+      "print_axioms_line": 751,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry": false,
+      "verified": true
+    }
+  ]
+}

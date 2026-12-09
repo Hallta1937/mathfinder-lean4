@@ -1,0 +1,115 @@
+name: Verify Lean 4 Blind-Test Proofs
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-lean4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA-256 integrity checksums
+        run: |
+          python3 - << 'EOF'
+          import hashlib, json
+          sc = json.load(open("blind-test/SCORECARD.json"))
+          for label, path, expected in [
+              ("CloudCheck.lean", "blind-test/proofs/CloudCheck.lean", sc["verification"]["proof_file"]["sha256"]),
+              ("paper.md", "blind-test/paper.md", sc["paper"]["sha256"]),
+          ]:
+              actual = hashlib.sha256(open(path, "rb").read()).hexdigest()
+              print(f"{label}: {actual}")
+              assert actual == expected, f"Checksum mismatch for {label}: expected {expected}, got {actual}"
+          print("All SHA-256 checksums match SCORECARD.json.")
+          EOF
+
+      - name: Install elan and pinned Lean v4.37.0-rc2 toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.0-rc2
+
+      - name: Prepare isolated Mathlib workspace and fetch prebuilt cache
+        run: |
+          mkdir -p /tmp/lean-verify
+          cd /tmp/lean-verify
+          printf 'leanprover/lean4:v4.37.0-rc2\n' > lean-toolchain
+          cat << 'EOF' > lakefile.toml
+          name = "mathfinder_verify"
+          version = "0.1.0"
+
+          [[require]]
+          name = "mathlib"
+          git = "https://github.com/leanprover-community/mathlib4"
+          rev = "v4.37.0-rc2"
+          EOF
+          lake update
+          lake exe cache get
+
+      - name: Gate 0 (Ready-Set-Go sanity check)
+        run: |
+          cd /tmp/lean-verify
+          cat << 'EOF' > Gate0.lean
+          #eval Lean.versionString
+          theorem sanity : 2 + 2 = 4 := rfl
+          #print axioms sanity
+          EOF
+          lake env lean Gate0.lean
+
+      - name: Verify all 54 theorems in blind-test/proofs/CloudCheck.lean
+        run: |
+          cd /tmp/lean-verify
+          set -o pipefail
+          lake env lean "$GITHUB_WORKSPACE/blind-test/proofs/CloudCheck.lean" 2>&1 | tee /tmp/cloudcheck-lean4.log
+
+      - name: Audit raw Lean 4 output and diff 1-to-1 against SCORECARD.json
+        run: |
+          python3 - << 'EOF'
+          import json, re
+          log = open("/tmp/cloudcheck-lean4.log").read()
+          assert "error:" not in log.lower(), "Compiler errors found in Lean 4 output!"
+          assert "warning:" not in log.lower(), "Compiler warnings found in Lean 4 output!"
+          assert "sorryAx" not in log, "sorryAx found in Lean 4 output!"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          entries = re.findall(r"'ShiftedTriangular\.(\S+)' (depends on axioms: \[([^\]]+)\]|does not depend on any axioms)", log)
+          print(f"Audited {len(entries)} ShiftedTriangular theorem axiom entries.")
+          assert len(entries) == 54, f"Expected 54 theorem axiom lines, found {len(entries)}"
+
+          sc = json.load(open("blind-test/SCORECARD.json"))
+          assert len(sc["verified_theorems"]) == 54, "SCORECARD.json must list 54 declarations"
+
+          counts = {}
+          mismatches = []
+          for (name, rest, ax_str), expected in zip(entries, sc["verified_theorems"]):
+              if "does not depend on any axioms" in rest:
+                  axs = []
+              else:
+                  axs = [a.strip() for a in ax_str.split(",") if a.strip()]
+                  bad = set(axs) - allowed
+                  assert not bad, f"{name} depends on unapproved axioms: {bad}"
+              counts[tuple(axs)] = counts.get(tuple(axs), 0) + 1
+              if f"ShiftedTriangular.{name}" != expected["name"] or axs != expected["axioms"]:
+                  mismatches.append((name, axs, expected["name"], expected["axioms"]))
+
+          assert not mismatches, f"SCORECARD.json axiom mismatches: {mismatches}"
+          committed_log = open("blind-test/proofs/CloudCheck.lean4.log").read()
+          assert log == committed_log, "Raw kernel output differs from committed blind-test/proofs/CloudCheck.lean4.log!"
+          print("Exact 1-to-1 SCORECARD.json & committed-log match verified across all 54 declarations.")
+          print("Exact axiom breakdown from raw Lean 4 kernel:", counts)
+          EOF
+
+      - name: Upload raw Lean 4 verification log
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudcheck-lean4-log
+          path: /tmp/cloudcheck-lean4.log
