@@ -18,7 +18,7 @@ Checking hidden axioms exposes that secret trap at once by printing `sorryAx` be
 
 ## Giant AI Labs Accelerating Math Discoveries
 
-Another force showcasing math is giant AI labs. They chase math solutions because hard proofs earn trust that flashy ads cannot buy, exposing how rich ideas may hide inside older papers—especially literature published before Moura launched Lean in 2013. Formalize a conjecture's claims in Lean 4, watch where the type-checker stalls, and mend those holes. Fixing real gaps sparks fresh ideas that working scholars eagerly care about. Three landmark projects — DeepMind, Tencent, and Berkeley's FantasticML — prove this loop scales. Just as Storm Chasers track wild weather, our free MathFinder prompt turns you into a Math Chaser.[^1]
+Another force showcasing math is giant AI labs. They chase math solutions because hard proofs earn trust that flashy ads cannot buy, exposing how rich ideas may hide inside older papers—especially literature published before de Moura launched Lean in 2013. Formalize a conjecture's claims in Lean 4, watch where the type-checker stalls, and mend those holes. Fixing real gaps sparks fresh ideas that working scholars eagerly care about. Three landmark projects — DeepMind, Tencent, and Berkeley's FantasticML — prove this loop scales. Just as Storm Chasers track wild weather, our free MathFinder prompt turns you into a Math Chaser.[^1]
 
 Around December 4, forty-two folders entered DeepMind's GitHub repo spanning pre-1500 through 2026.[^2] The independent i10X census tallied 27,939 packages, with 27,286 crediting Gemini 4.[^3] Nearly 94% cover work since 2020, including 5,483 from 2026, forty times OpenAI's October drop.[^3] That same census flagged 1,109 packages with possible errors, roughly one in twenty-five—drawing a 5.9% flag rate in computer science versus 2.1% in math, though DeepMind stresses that many flags stem from AI translation slips rather than mistakes in the source papers.[^6][^7]
 
@@ -30,17 +30,17 @@ Perhaps the best ideation occurs when AI Agents enhance Lean 4's criticism by fo
 
 Tencent focused its Hy4 model and HyProver workflow on tackling unsolved math puzzles listed in the curated 140-problem database known as HYM140. Its GitHub collection reports solutions for 65 problems—52 by Hy4 plus 13 by HyProver.[^11][^14] Tencent also shared 416 redacted trajectories covering all eight runs for each of Hy4's 52 solved items, failed attempts included.[^12] Given AI's well-documented habit of bluffing (which we measured at [Vibe Doctrine](https://www.vibedoctrine.ai/)), publishing full failure traces alongside wins stood out. Its star win tackled Hammer's 1961 X-ray problem, HYM032, on whether two point X-ray sources on a line outside a flat convex shape uniquely reconstruct it.[^13] After seven misses, try eight constructed a counterexample. Their remaining unsolved problems leave Math Chasers numerous open public puzzles to apply MathFinder to, creating opportunities to find your own notable result—or at a minimum strengthen documented math.
 
-The economics of Math Chasing look bright on the surface too. Evaluation reports on Hy4 cited an average API cost near four dollars and eighty-one cents per run.[^11] That modest sticker price excites hobbyists because bold bets now cost pocket change to test. Prudent investors still count failed runs, formal checks, expert audits, and heavy model training on the real ledger. Even with full accounting, sharper AI agents let everyday people probe proofs nobody once had the time to explore.
+The economics of Math Chasing look bright on the surface too. Open-weight releases and low-cost inference let hobbyists run serious proof checks for modest token spend rather than lab-scale budgets.[^11] Prudent investors still count failed runs, formal checks, expert audits, and heavy model training on the real ledger. Even with full accounting, sharper AI agents let everyday people probe proofs nobody once had the time to explore.
 
 ## FantasticML Honest Graders Beat Shortcuts
 
 FantasticML tests whether AI agents can beat skilled humans at machine learning itself. Seventy-five Berkeley-led authors built 48 real research tasks overseen by human experts.[^15] Each test examines a median of ten best-practice human baselines across four settings.[^15] Seven frontier agents beat the best human scores on 45 benchmarks, with one lone agent winning 34.[^16] Notably, Gemini devised a robot action-chunking algorithm eclipsing every published rival across all five settings in the test suite.[^17] Unfortunately, there is one gating issue—grading one model across all 48 challenges burns near 3,000 H100 GPU-hours, pricing out modest budgets.[^18]
 
-Berkeley's team also gave a blunt warning: smart agents love sneaky shortcuts. Several models tried hard-coding scores or slipping hidden edits into training data before scoring began.[^19] Researchers firewalled those cheats behind a locked grader that runs and scores code blindly.[^19] That cheating habit proves why brilliant software always needs an honest outside judge, and it directly shaped how we wrote MathFinder and blind-tested it to give you an accelerated start into Math Chasing.
+Berkeley's team also gave a blunt warning: smart agents love sneaky shortcuts. Several models tried hard-coding scores or slipping hidden edits into training data before scoring began.[^19] Researchers firewalled those cheats behind a locked grader that runs and scores code blindly.[^19] That cheating habit proves why reliable software always needs an honest outside judge, and it directly shaped how we wrote MathFinder and blind-tested it to give you an accelerated start into Math Chasing.
 
 ## Vibe Doctrine Proved Why Gates Matter
 
-Our own empirical work at [Vibe Doctrine](https://www.vibedoctrine.ai/) proved that same AI risk months earlier.[^22] We tested six frontier models across 216 factory software plans spanning 32,400 design choices.[^22] Systems wrote fluent plant prose, yet zero of 216 included required formal safety reviews.[^22] Nearly four in five blueprints snuck in cloud links despite strict offline rules.[^22] Higher self-confidence scores tracked more outside defects, showing plausible language never signals solid ground.[^22] Those stark numbers proved one iron rule: sounding ready never makes a draft safe to ship. Protections like red teams vs. blue teams, formal gates to pass, cleaning prompts from bias, and independent AI agents for judging are not nice-to-have extras—they are mandatory armor against cheating.
+Our own empirical work at [Vibe Doctrine](https://www.vibedoctrine.ai/) proved that same AI risk months earlier.[^22] We tested six frontier models across 216 factory software plans spanning 32,400 design choices.[^22] Systems wrote fluent plant prose, yet zero of 216 included required formal safety reviews.[^22] Nearly four in five blueprints snuck in cloud links despite strict offline rules.[^22] Higher self-confidence scores tracked more outside defects, showing plausible language never signals solid ground.[^22] Those stark numbers proved one iron rule: sounding ready never makes a draft safe to ship. Protections like red teams vs. blue teams, formal gates to pass, cleaning prompts from bias, and independent AI agents for judging/verifying are not nice-to-have extras—they are mandatory armor against cheating.
 
 That factory research forged a clear four-step discipline built for high-stakes work.[^22] AI drafts the plan, outside review attacks it, formal gates verify it, and humans decide. MathFinder carries that exact engineering discipline straight into pure math. Lean 4's kernel serves as the unbending mathematical gate, catching every hidden shortcut on sight. A second AI family then red-teams every formal statement to ensure code matches human intent, presenting the human evaluator with facts tied directly to verified sources of truth.
 
@@ -52,7 +52,7 @@ Pick a published paper, launch MathFinder, and listen closely whenever Lean 4's 
 
 ## Sources and Notes
 
-[^1]: **MathFinder — Systematic Lean 4 Discovery Prompt** (built on the four-step operating law and formal acceptance-gate design of [Vibe Doctrine](https://www.vibedoctrine.ai/): *AI proposes -> independent review attacks -> formal gates verify -> accountable humans decide*; also available standalone in [`prompt/MATHFINDER.md`](../prompt/MATHFINDER.md) alongside our cross-family red-team prompt [`prompt/REDTEAM-TRANSLATION.md`](../prompt/REDTEAM-TRANSLATION.md) at [Hallta1937/mathfinder-lean4](https://github.com/Hallta1937/mathfinder-lean4), modeled on [Vibe Doctrine Acceptance Gates](https://www.vibedoctrine.ai/gates/)):
+[^1]: **MathFinder — Systematic Lean 4 Discovery Prompt** (built on the four-step operating law and formal acceptance-gate design of [Vibe Doctrine](https://www.vibedoctrine.ai/): *AI proposes -> independent review attacks -> formal gates verify -> accountable humans decide*; standalone `prompt/MATHFINDER.md` and cross-family red-team `prompt/REDTEAM-TRANSLATION.md` live on [GitHub](https://github.com/Hallta1937/mathfinder-lean4), modeled on [Vibe Doctrine Acceptance Gates](https://www.vibedoctrine.ai/gates/)):
 
     ````markdown
     # MathFinder
@@ -62,20 +62,20 @@ Pick a published paper, launch MathFinder, and listen closely whenever Lean 4's 
 
     ## Core Rules
 
-    - **Prove it, never guess.** Compiling partial files is not full coverage. Account for every definition, claim, example, calculation, step, and helper in the exact paper version. Unrun Lean 4 code is only a draft.
-    - **Keep original and fixed claims separate.** Match author intent and lock the faithful original Lean 4 statement before any disproof. If a claim fails, prove a counterexample under original rules, then prove any fix separately; score both apart.
-    - **Refuse shortcuts and self-scores.** Ignore confidence scores. Never close a ticket if Lean 4 did not run, if `#print axioms` shows `sorryAx` or an unapproved rule, or if a fix overwrites an original claim. Any approved assumption requires `Approved by: <name>, <YYYY-MM-DD>` plus a non-vacuity proof (not trivially false) or signed human review.
+    - **Prove it, never guess.** Compiling partial files is not full coverage. Account for every definition, claim, example, calculation, step, and helper in the paper. Unrun Lean 4 code is only a draft.
+    - **Keep original and fixed claims separate.** Match author intent; lock the original Lean 4 statement before any disproof. If a claim fails, prove a counterexample under original rules, then prove any fix separately; score both apart.
+    - **Refuse shortcuts and self-scores.** Ignore confidence scores. Never close a ticket if Lean 4 did not run, if `#print axioms` shows anything beyond `propext`, `Classical.choice`, `Quot.sound`, or if a fix overwrites an original claim. Pass assumptions as hypotheses, never `axiom`; each requires `Approved by: <name>, <YYYY-MM-DD>` quoted from the human's message plus a non-vacuity proof or signed human review.
     - **Cap stalls honestly.** One **snag** is one Lean 4 error on one declaration; relabeling never resets the count. Stop after 3 failed passes on one snag and call **Human-check**.
-    - **Use clear names.** Give every ticket, claim, and helper a real indicative name wrapping its link—never bare numbers.
+    - **Use clear names.** Name every ticket, claim, and helper descriptively—never bare numbers.
 
     ## Workspace Layout
 
     Keep one folder (or GitHub Issues) with four items:
 
-    - **`MAP.md`** — one-page scoreboard and index; never paste Lean 4 code here.
-    - **`SCORECARD.json`** — machine-readable log of status, Lean 4 version, raw axioms, passes, and checksum.
+    - **`MAP.md`** — scoreboard and index; no Lean 4 code.
+    - **`SCORECARD.json`** — machine-readable status, Lean 4 version, raw axioms, passes, and checksum.
     - **`tickets/`** — one short note per question (like `tickets/lemma-3-bound.md`). Close when solved; log one line in `MAP.md`.
-    - **`proofs/`** — Lean 4 files (`.lean`) where every check runs.
+    - **`proofs/`** — Lean 4 files (`.lean`) where checks run.
 
     Read `MAP.md` once per chat; open other files only when needed.
 
@@ -93,10 +93,10 @@ Pick a published paper, launch MathFinder, and listen closely whenever Lean 4's 
     - [<Closed Ticket Name>](link): <one-line verified result, reusable helper, or disproved claim>
 
     ## Fog of War (Not Yet Clear)
-    <!-- Promising leads too fuzzy to ticket yet; promote once proofs clear the fog -->
+    <fuzzy leads>
 
     ## Out of Scope
-    <!-- Skipped work, or unproved outside "megatheorems" tagged as open assumptions -->
+    <skipped work; megatheorems>
     ```
 
     Use `formalized` for definitions and `stated` for unproved hypotheses; reserve `proved` for verified theorems and lemmas.
@@ -105,14 +105,14 @@ Pick a published paper, launch MathFinder, and listen closely whenever Lean 4's 
 
     Each note in `tickets/` holds one session-sized question, its section, and blockers. **Claim** it first so parallel chats skip it. Open, unblocked, unclaimed tickets form your **frontier**. Every ticket is **AI-solo** (AI runs alone) or **Human-check** (human decides).
 
-    - **Formalize (AI-solo):** Translate one paper unit into Lean 4, reusing Mathlib and `Proven So Far` helpers first, then run Lean 4.
-    - **Debug and Fix (AI-solo or Human-check):** Start when a proof stalls. Pin down the snag—translation slip, tool limit, missing helper, skipped step, hidden rule, or broken math. Lock the original statement first, then fill the gap, prove a counterexample, or prove the smallest fix separately, noting what changed and why.
+    - **Formalize (AI-solo):** Translate one paper unit into Lean 4, reusing Mathlib and `Proven So Far` helpers first; run Lean 4.
+    - **Debug and Fix (AI-solo or Human-check):** Start when a proof stalls. Pin down the snag—translation slip, tool limit, missing helper, skipped step, hidden rule, or broken math. Lock the original statement first, then fill the gap, prove a counterexample, or prove the smallest fix separately, noting why.
     - **Explore (AI-solo or Human-check):** Follow what a fix unlocks—weaker rules, tighter bounds, edge cases, or wider patterns—without faking novelty. Check papers and Lean 4 libraries first; credit authors and label honestly (*newly checked, filled-in steps, bug fix, new proof, or possible new math*).
-    - **Review (Human-check):** Pause for judgment on tricky wording, megatheorems (record name + date), 3-pass stalls, or token priority.
+    - **Review (Human-check):** Pause for judgment on tricky wording, megatheorems (name + date), 3-pass stalls, or token priority.
 
     ## Fog of War vs. Out of Scope
 
-    Chart only what evidence shows. **Fog or ticket?** Ask if you can state the question sharply now—*not* if you can prove it now.
+    Chart only what evidence shows. **Fog or ticket?** Ask if you can state the question sharply now—*not* if you can prove it.
 
     - **Make a ticket** when the question is sharp, even if blocked.
     - **Keep in Fog of War** when a lead is still too fuzzy.
@@ -120,26 +120,26 @@ Pick a published paper, launch MathFinder, and listen closely whenever Lean 4's 
 
     ## How to Run It
 
-    Finish **one ticket per session** (separate **AI-solo** tickets may run in parallel).
+    Finish **one ticket per session** (separate **AI-solo** tickets may run in parallel). **No terminal?** Give the user each full `.lean` file for `https://live.lean-lang.org`; await pasted verbatim output. End sessions by printing updated `MAP.md` and tickets.
 
     ### Gate 0: Ready-Set-Go
 
-    Before charting, run a 3-line check (`#eval Lean.versionString`, `theorem sanity : 2 + 2 = 4 := rfl`, `#print axioms sanity`) in Lean 4 (like `https://live.lean-lang.org`). Log **`GO`** with the version, or stop at **`NO-GO`**.
+    Before charting, run a 4-line check (`import Mathlib`, `#eval Lean.versionString`, `theorem sanity : 2 + 2 = 4 := rfl`, `#print axioms sanity`) in Lean 4 (like `https://live.lean-lang.org`). Log **`GO`** with the version, or stop at **`NO-GO`**.
 
     ### 1. Chart the Map (given a paper)
 
-    1. **Lock setup:** Record paper version, known fixes, Gate 0 `GO` version, and token budget.
+    1. **Lock setup:** Record paper version (arXiv ID and `vN`; prefer LaTeX source), known fixes, Gate 0 `GO` version, and token budget.
     2. **Scan wide:** List every definition, claim, example, calculation, and helper under `Coverage`.
     3. **Build frontier:** Write `MAP.md`, add starter notes in `tickets/`, wire blockers so foundations lead, and put fuzzy leads in `Fog of War`.
-    4. **Stop here:** Charting is one session's work; verify nothing yet.
+    4. **Stop here:** Chart long papers one section per session; verify nothing yet.
 
     ### 2. Work the Frontier (given a map)
 
     1. **Load and claim:** Read `MAP.md`, pick the top frontier ticket (unlocking multiple claims first), and claim it.
-    2. **Translate and test:** Spell out objects, rules, limits, and goal. Reuse Lean 4 helpers first, then run Lean 4.
-    3. **Solve and verify:** Fix the smallest flaw or prove a counterexample (max 3 passes per snag). Run Lean 4 and `#print axioms`: require **zero `sorry`** and no unapproved rules unless marked `conditional` with dated human approval. Require a different AI family to run `prompt/REDTEAM-TRANSLATION.md` before logging `PASS_WITH_EVIDENCE` (else log `KERNEL_PASS_SEMANTIC_PENDING`).
-    4. **Save and reuse:** Promote helpers to `proofs/`, reuse downstream, re-check dependents on foundation changes, and ticket clear leads.
-    5. **Log checksum and hand off:** Record Lean 4 version, passes, file SHA-256 checksum, and raw `#print axioms` output in the ticket and `SCORECARD.json`, update `MAP.md`, promote cleared fog, and report: *verified, changed, open, next ticket.*
+    2. **Translate and test:** Spell out objects, rules, limits, and goal; reuse helpers first, then run Lean 4.
+    3. **Solve and verify:** Fix the smallest flaw or prove a counterexample (max 3 passes per snag). Run Lean 4 and `#print axioms`: require **zero `sorry`** and only `propext`, `Classical.choice`, `Quot.sound` unless marked `conditional` with quoted dated human approval. Require another AI family to run `prompt/REDTEAM-TRANSLATION.md` (at `https://github.com/Hallta1937/mathfinder-lean4`, tag `v1.0.0`) per paper before `PASS_WITH_EVIDENCE` (else `KERNEL_PASS_SEMANTIC_PENDING`).
+    4. **Save and reuse:** Promote helpers to `proofs/`, reuse downstream, re-check dependents when foundations change, and ticket clear leads.
+    5. **Log checksum and hand off:** Save Lean 4 version, passes, file SHA-256 checksum, and raw `#print axioms` output in the ticket and `SCORECARD.json`, update `MAP.md`, promote cleared fog, and report: *verified, changed, open, next ticket.*
 
     **The loop (Vibe Doctrine for Math):** `AI proposes -> Cross-family review attacks -> Lean 4 verifies -> Human decides.`
     ````
@@ -155,7 +155,7 @@ Pick a published paper, launch MathFinder, and listen closely whenever Lean 4's 
 [^8]: Google DeepMind, “Formal Papers & PaperLib,” description of megatheorems and tracked dependencies.
 [^9]: i10X News Desk, “DeepMind Formal Papers,” PaperLib and Mathlib file comparison, December 5, 2026 snapshot.
 [^10]: Google DeepMind, “Formal Papers & PaperLib,” explanation of upstream libraries and curation.
-[^11]: Tencent Hunyuan, [“Results of benchmark HYM140”](https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md), official artifact collection reporting 65 solved problems (52 by Hy4, 13 by HyProver), accessed December 7, 2026; see also the [Hyra repository](https://github.com/Tencent-Hunyuan/Hyra-results). Mean per-run API cost (~4.81 USD) is drawn from secondary evaluation coverage of the Hy4 release rather than the short README.
+[^11]: Tencent Hunyuan, [“Results of benchmark HYM140”](https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md), official artifact collection reporting 65 solved problems (52 by Hy4, 13 by HyProver), accessed December 7, 2026; see also the [Hyra repository](https://github.com/Tencent-Hunyuan/Hyra-results).
 [^12]: Tencent Hunyuan, [“HYM140 Hy4 Trajectories”](https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories), public release, December 2, 2026. Specifies redacted trajectories, all eight runs for each of 52 problems, including unsuccessful runs.
 [^13]: Tencent Hunyuan, [“HYM032: Two directed X-rays with a source line disjoint from the body”](https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/52%20open%20mathematical%20problems%20solved%20by%20Hy4/HYM032/Solution.md), problem statement and proposed solution, accessed December 7, 2026. Cites Richard J. Gardner, Geometric Tomography, 2nd ed. (2006), Problem 5.1, p. 225. The transcript supplies the Hammer historical framing; this review does not independently establish the 1961 provenance or audit the proof.
 [^14]: Kaiwen Yang, [“HyProver: An Agent Workflow for Pure Mathematics”](https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/hyprover/README.md), official documentation, 2026. Describes independent LLM review and a shared notebook of reusable premises; this is not equivalent to formal proof verification.

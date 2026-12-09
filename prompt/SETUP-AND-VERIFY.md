@@ -27,7 +27,7 @@ Before running any install command, ask the user which mode they want:
 
 ## Step 2: Fetch the Repository & Verify the SHA-256 Checksum
 
-1. Clone `https://github.com/Hallta1937/mathfinder-lean4` (note: `.gitattributes` preserves LF bytes in `blind-test/**` across Windows, macOS, and Linux) — or download `blind-test/proofs/CloudCheck.lean` and `blind-test/SCORECARD.json` directly.
+1. Clone the pinned `v1.0.0` release: `git clone --branch v1.0.0 https://github.com/Hallta1937/mathfinder-lean4` (note: `.gitattributes` preserves LF bytes in `blind-test/**` across Windows, macOS, and Linux) — or download `blind-test/proofs/CloudCheck.lean` and `blind-test/SCORECARD.json` directly.
 2. Compute the SHA-256 integrity checksum of `blind-test/proofs/CloudCheck.lean` and compare it against `verification.proof_file.sha256` inside `blind-test/SCORECARD.json`:
    - Expected SHA-256: `208ad6ea3b7af567d6e5b0f9b4f914f687d070f6a07b435ef23ddcf244c319fc`
 3. If the checksum does not match, stop immediately (`NO-GO`) and check for line-ending conversion or file corruption before running Lean.
@@ -37,8 +37,9 @@ Before running any install command, ask the user which mode they want:
 ## Step 3A: Fast Cloud Mode (`live.lean-lang.org`)
 
 1. Open `https://live.lean-lang.org` (or ask the user to open it) and select **Latest Mathlib** (originally tested on Lean `v4.37.0-rc2`; newer `live.lean-lang.org` snapshots are fine — note the exact version printed by `#eval Lean.versionString`).
-2. **Gate 0 (Ready-Set-Go):** Run this 3-line sanity check first and confirm `GO`:
+2. **Gate 0 (Ready-Set-Go):** Run this 4-line sanity check first and confirm `GO` (including `import Mathlib` so you verify Mathlib is loaded, not plain Lean):
    ```lean
+   import Mathlib
    #eval Lean.versionString
    theorem sanity : 2 + 2 = 4 := rfl
    #print axioms sanity
@@ -56,10 +57,10 @@ Before running any install command, ask the user which mode they want:
    ```bash
    elan toolchain install leanprover/lean4:v4.37.0-rc2
    ```
-3. **Create an isolated sibling workspace** (outside the cloned `mathfinder-lean4` repo):
+3. **Create an isolated sibling workspace** (run from the parent directory containing your `mathfinder-lean4` clone):
    ```bash
-   mkdir -p ../mathfinder-lean-workspace
-   cd ../mathfinder-lean-workspace
+   mkdir -p mathfinder-lean-workspace
+   cd mathfinder-lean-workspace
    curl -fsSL https://raw.githubusercontent.com/leanprover-community/mathlib4/v4.37.0-rc2/lean-toolchain -o lean-toolchain
    cat << 'EOF' > lakefile.toml
    name = "mathfinder_verify"
@@ -77,7 +78,7 @@ Before running any install command, ask the user which mode they want:
    lake exe cache get
    ```
    Confirm prebuilt `.olean` files downloaded cleanly. If `lake exe cache get` fails (for example HTTP 403 or blocked download host), stop immediately, report **`ENV-BLOCKED`**, and switch to Cloud Mode — never fall back to `lake build`.
-5. **Gate 0 (Ready-Set-Go):** Write the 3 sanity lines from Step 3A into `Gate0.lean`, run `lake env lean Gate0.lean`, and confirm **`GO`** with `"4.37.0-rc2"`.
+5. **Gate 0 (Ready-Set-Go):** Write the 4 sanity lines from Step 3A into `Gate0.lean`, run `lake env lean Gate0.lean`, and confirm **`GO`** with `"4.37.0-rc2"`.
 6. **First Verification Test:** Run and capture the full verbatim output:
    ```bash
    lake env lean ../mathfinder-lean4/blind-test/proofs/CloudCheck.lean
@@ -89,7 +90,7 @@ Before running any install command, ask the user which mode they want:
 
 Apply this exact **`PASS`** rule to the **actual verbatim Lean 4 output**:
 
-- **Errors:** `0`
+- **Errors:** `0`. If compiler errors appear on a Lean/Mathlib version **other than `4.37.0-rc2`**, report **`FAIL (version drift)`** and confirm on pinned `v4.37.0-rc2` in Local Mode or the repository's GitHub Actions CI run.
 - **Theorems audited:** `54` `#print axioms` lines for `ShiftedTriangular.*`
 - **Hidden assumptions:** **`0` occurrences of `sorryAx`** and **`0` custom axioms** — every declaration must either depend on no axioms or depend strictly on a subset of `{propext, Classical.choice, Quot.sound}`
 - **Warnings:** Report the exact count and text verbatim. On Lean `v4.37.0-rc2` expect `0` warnings; if running on a newer `live.lean-lang.org` Mathlib snapshot, deprecation warnings do **not** fail `PASS` as long as errors = `0` and axioms are clean.
@@ -106,7 +107,7 @@ Errors / Warns:   <count> / <count>
 Axiom Lines:      <count> / 54
 sorryAx Found:    <count>
 Custom Axioms:    <count>
-Verdict:          PASS | FAIL | NO-GO | ENV-BLOCKED
+Verdict:          PASS | FAIL | FAIL (version drift) | NO-GO | ENV-BLOCKED
 ```
 
 ---

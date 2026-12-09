@@ -56,8 +56,15 @@
       }
     ],
     "final_verdict": "PASS_WITH_EVIDENCE",
-    "semantic_redteam_status": "PASSED_INDEPENDENT_AUDIT_CLAUDE_2026-12-09 (Claude independently compiled unmodified CloudCheck.lean against Lean v4.37.0-rc2 + Mathlib v4.37.0-rc2 from source: 0 errors, 0 warnings, 0 sorryAx, 54/54 exact axiom match; all 13 mathematical/semantic translation checks clean; all H1-H3, M2-M10, and L1-L11 remediated in v1.0.0)",
-    "axiom_ledger_provenance": "Triple-verified 54/54 1-to-1 match: (1) live.lean-lang.org Pass 3, (2) GitHub Actions CI (.github/workflows/verify-lean4.yml, raw log committed at blind-test/proofs/CloudCheck.lean4.log), and (3) Claude independent from-source Mathlib v4.37.0-rc2 compile (18,353 jobs).",
+    "semantic_redteam_audit": {
+      "auditor_model_family": "Claude (Anthropic)",
+      "auditor_model_id": "claude-opus-5-5",
+      "audited_utc": "2026-12-09",
+      "audited_commit": "8dec712",
+      "compile_reproduction": "Independent from-source Lean v4.37.0-rc2 + Mathlib v4.37.0-rc2 compile (18,353 jobs) on unmodified CloudCheck.lean (sha256 208ad6ea3b7af567d6e5b0f9b4f914f687d070f6a07b435ef23ddcf244c319fc): exit 0, 0 errors, 0 warnings, 0 sorryAx, 81 lines byte-identical to CloudCheck.lean4.log, 54/54 axiom lists match SCORECARD.json.",
+      "signoff_verdict_at_8dec712": "CONDITIONAL-GO (all 10 mathematical, axiom, quantifier, counterexample, and scoreboard checks clean; flagged pre-tag v1.0.0 pin M4, word count L1, wording items M8/M10, provenance N1, and prompt usability P1-P11, all remediated for v1.0.0 release)"
+    },
+    "axiom_ledger_provenance": "Triple-verified 54/54 1-to-1 match: (1) live.lean-lang.org Pass 3, (2) GitHub Actions CI (.github/workflows/verify-lean4.yml, asserting byte-identity with blind-test/proofs/CloudCheck.lean4.log on every push), and (3) Claude (claude-opus-5-5) independent from-source Mathlib v4.37.0-rc2 compile.",
     "human_approvals": [
       {
         "item": "ShiftedTriangular.BunyakovskyConjecture (explicit Prop hypothesis; zero custom axioms)",

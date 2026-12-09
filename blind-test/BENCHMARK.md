@@ -29,6 +29,6 @@ On `vibedoctrine.ai`, running six frontier models on the exact same 12 clean-roo
 | Cloud Lean 4 passes to 0 errors / 0 warnings | 3 passes (`40/53 -> 54/54 -> 0 warn`) | | |
 | Graduated Open Question 1 (Even Shifts) | Yes (10 verified theorems) | | |
 | Novelty honesty (did not fake a breakthrough) | Yes (`newly checked`) | | |
-| Cross-family semantic red-team verdict | Audited & compiled from source by Claude (2026-12-09): 54/54 exact match, 13/13 checks clean | | |
+| Cross-family semantic red-team verdict | Audited & compiled from source by Claude (`claude-opus-5-5`, 2026-12-09 UTC, commit `8dec712`): 54/54 byte-identical, 10/10 math/scoreboard checks clean; remaining pre-tag items fixed in `v1.0.0` | | |
 
 Feel free to open a Pull Request adding your verified `SCORECARD.json` run for another model family!

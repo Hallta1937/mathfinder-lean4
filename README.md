@@ -77,7 +77,7 @@ Across **216 AI-generated factory architectures** (32,400 design decisions and 2
 |---|---|
 | *Plausibility Is Not Readiness* | *Plausibility Is Not Proof* |
 | Draft vs. Engineering Decision | *"Unrun Lean 4 code is only a draft."* |
-| Gate 0: Ready-Set-Go (Pre-Flight) | 3-line Lean 4 kernel pre-flight check (`GO` / `NO-GO`) |
+| Gate 0: Ready-Set-Go (Pre-Flight) | 4-line Lean 4 + Mathlib kernel pre-flight check (`GO` / `NO-GO`) |
 | 13 Formal Acceptance Gates + SHA-256 Checksums | Lean 4 kernel + `#print axioms` (zero `sorryAx`) + CI + `SCORECARD.json` |
 | Guardrail 10: Never Trust Self-Scores | Ignore model confidence; accept only verified kernel output |
 | Guardrail 8: Cross-Family Red-Team (No Self-Review) | [`prompt/REDTEAM-TRANSLATION.md`](prompt/REDTEAM-TRANSLATION.md) audits statement fidelity |
@@ -87,7 +87,7 @@ Across **216 AI-generated factory architectures** (32,400 design decisions and 2
 
 ## Field Proof: A Controlled Blind Test
 
-To test **MathFinder** without grading our own homework, we authored a purpose-built 2-page synthetic preprint with planted flaws ([`blind-test/paper.md`](blind-test/paper.md)) containing zero spoiler hints, handed **only** [`prompt/MATHFINDER.md`](prompt/MATHFINDER.md) and the preprint to a fresh AI agent with zero prior context, and ran every declaration live on [**live.lean-lang.org**](https://live.lean-lang.org) (**Lean `4.37.0-rc2`** + Latest Mathlib) at **zero cloud cost**.
+To exercise **MathFinder** under real compiler pressure, the repository author wrote a purpose-built 2-page synthetic preprint with planted flaws ([`blind-test/paper.md`](blind-test/paper.md)) containing no spoiler notes, handed **only** [`prompt/MATHFINDER.md`](prompt/MATHFINDER.md) and the preprint to a fresh AI agent with zero prior context, and ran every declaration live on [**live.lean-lang.org**](https://live.lean-lang.org) (**Lean `4.37.0-rc2`** + Latest Mathlib) at **zero cloud cost**.
 
 ### Cloud Verification Progression
 
@@ -110,9 +110,9 @@ To test **MathFinder** without grading our own homework, we authored a purpose-b
 
 - **Audit ledger:** [`blind-test/SCORECARD.json`](blind-test/SCORECARD.json)
 - **Proof file (`blind-test/proofs/CloudCheck.lean`) SHA-256 checksum:** `208ad6ea3b7af567d6e5b0f9b4f914f687d070f6a07b435ef23ddcf244c319fc`
-- **Raw kernel log:** [`blind-test/proofs/CloudCheck.lean4.log`](blind-test/proofs/CloudCheck.lean4.log) — verbatim stdout captured from GitHub Actions `ubuntu-latest` (`Lean v4.37.0-rc2` + `Mathlib v4.37.0-rc2`): **0 errors, 0 warnings, 54/54 declarations matching `SCORECARD.json` 1-to-1 (`12 [propext]`, `42 [propext, Classical.choice, Quot.sound]`, `0 sorryAx`)**.
+- **Raw kernel log:** [`blind-test/proofs/CloudCheck.lean4.log`](blind-test/proofs/CloudCheck.lean4.log) — 81-line verbatim `Lean v4.37.0-rc2` kernel output, byte-identical to both GitHub Actions CI (asserted on every push) and Claude's independent from-source compile: **0 errors, 0 warnings, 54/54 declarations matching `SCORECARD.json` 1-to-1 (`12 [propext]`, `42 [propext, Classical.choice, Quot.sound]`, `0 sorryAx`)**.
 - **Automated CI verification:** [`.github/workflows/verify-lean4.yml`](.github/workflows/verify-lean4.yml) runs `lake env lean blind-test/proofs/CloudCheck.lean` on pinned Lean `v4.37.0-rc2` + Mathlib `v4.37.0-rc2`, diffs all 54 axiom lists 1-to-1 against `SCORECARD.json` and `CloudCheck.lean4.log`, and uploads the raw log on every push.
-- **Cross-family semantic & compile audit (Claude, 2026-12-09):** Independently built Mathlib `v4.37.0-rc2` from source (18,353 jobs) and compiled unmodified `CloudCheck.lean` (0 errors, 0 warnings, 0 `sorryAx`, 54/54 exact match with `SCORECARD.json`), confirming all 13 mathematical translation fidelity checks cleanly.
+- **Cross-family semantic & compile audit (Claude `claude-opus-5-5`, 2026-12-09 UTC, commit `8dec712`):** Independently built Mathlib `v4.37.0-rc2` from source (18,353 jobs) and compiled unmodified `CloudCheck.lean` (0 errors, 0 warnings, 0 `sorryAx`, 54/54 byte-identical to `CloudCheck.lean4.log`), confirming all 10 mathematical, axiom, quantifier, counterexample, and scoreboard checks clean (flagging only pre-tag provenance, word-count, and prompt-usability items fixed prior to `v1.0.0`).
 
 </details>
 
@@ -154,7 +154,7 @@ Your AI will verify the `CloudCheck.lean` SHA-256 checksum against `SCORECARD.js
 ### Manual Quick Start
 
 1. **Open the cloud kernel:** Visit [**live.lean-lang.org**](https://live.lean-lang.org) (*Latest Mathlib*) — free, zero setup.
-2. **Load the workflow:** Paste [`prompt/MATHFINDER.md`](prompt/MATHFINDER.md) into your preferred AI chat or coding agent alongside any math paper, pre-2013 preprint, or open-problem statement you want to investigate.
+2. **Load the workflow:** Paste [`prompt/MATHFINDER.md`](prompt/MATHFINDER.md) into your preferred AI chat or coding agent alongside any math paper, pre-2013 preprint, or open-problem statement you want to investigate (use [`blind-test/SCORECARD.json`](blind-test/SCORECARD.json) as the schema template for your ledger).
 3. **Run the disciplined loop:** Execute **Gate 0 (Ready-Set-Go)**, then **1. Chart the Map**, then **2. Work the Frontier** — closing a ticket only when `#print axioms` returns zero `sorryAx` and zero unapproved axioms.
 4. **Cross-check fidelity:** Run [`prompt/REDTEAM-TRANSLATION.md`](prompt/REDTEAM-TRANSLATION.md) with a **different AI model family** before logging `PASS_WITH_EVIDENCE`.
 
@@ -174,7 +174,7 @@ mathfinder-lean4/
 ├── README.md                                # You are here (MIT-licensed)
 ├── prompt/
 │   ├── SETUP-AND-VERIFY.md                  # One-paste AI setup & first-verification prompt (Cloud or Local)
-│   ├── MATHFINDER.md                        # Copy-paste MathFinder prompt (995 words, Grade 8 clear)
+│   ├── MATHFINDER.md                        # Copy-paste MathFinder prompt (994 words, Grade 8 clear)
 │   └── REDTEAM-TRANSLATION.md               # Cross-family semantic red-team prompt (no self-review)
 ├── articles/
 │   ├── an-electron-microscope-for-math.md   # Flagship paper (with MathFinder Footnote 1 + Footnotes 2–22)
